@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Split & Rename PDF by Text Content Locally (Zero Upload) | SplitMatch PDF</title>
+<meta name="description" content="Automatically split multi-page PDFs by invoice number, employee name, or CSV roster and auto-rename every file — 100% locally in your browser with zero cloud uploads." />
+<link rel="canonical" href="https://namanbajaj946-collab.github.io/splitmatch-pdf/" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta name="google-site-verification" content="VFslPda8jAGCBTpextHt4PnFgvrqcCRl080s1qgsGRo" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Split & Rename PDF by Text Content Locally (Zero Upload) | SplitMatch PDF" />
+<meta property="og:description" content="Automatically split multi-page PDFs by invoice number, employee name, or CSV roster and auto-rename every file — 100% locally in your browser with zero cloud uploads." />
+<meta property="og:url" content="https://namanbajaj946-collab.github.io/splitmatch-pdf/" />
+<meta property="og:image" content="https://namanbajaj946-collab.github.io/splitmatch-pdf/share.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Split & Rename PDF by Text Content Locally (Zero Upload) | SplitMatch PDF" />
+<meta name="twitter:description" content="Automatically split multi-page PDFs by invoice number, employee name, or CSV roster and auto-rename every file — 100% locally in your browser with zero cloud uploads." />
+<meta name="twitter:image" content="https://namanbajaj946-collab.github.io/splitmatch-pdf/share.png" />
+<link rel="stylesheet" href="studio.css" />
+<style>
+.site-nav{background:#0f172a;color:#fff;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:40}
+.site-nav-in{max-width:1260px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.site-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+.site-brand:hover{text-decoration:none}
+.site-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13.5px}
+.site-links a{color:#cbd5e1;font-weight:600}
+.site-links a:hover,.site-links a.active{color:#fff;text-decoration:none}
+.site-cta-sm{background:#2563eb;color:#fff!important;padding:7px 13px;border-radius:8px}
+.site-cta-sm:hover{background:#1d4ed8}
+
+.hero{background:linear-gradient(180deg,#0f172a 0%,#172554 100%);color:#fff;padding:40px 20px 36px}
+.hero-in{max-width:1160px;margin:0 auto}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.45);color:#a7f3d0;font-size:12.5px;font-weight:700;margin-bottom:14px}
+.hero h1{margin:0 0 12px;font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.025em;max-width:880px}
+.hero p.lead{margin:0 0 22px;font-size:clamp(15.5px,1.8vw,18px);color:#cbd5e1;max-width:780px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hero-note{margin-top:14px;font-size:12.5px;color:#94a3b8}
+
+.sec{max-width:1160px;margin:0 auto;padding:34px 20px}
+.sec-narrow{max-width:960px;margin:0 auto;padding:34px 20px}
+.sec h2{margin:0 0 10px;font-size:clamp(22px,2.8vw,29px);letter-spacing:-.02em;color:#0f172a}
+.sec p.sub{margin:0 0 22px;color:#475569;font-size:15px;max-width:760px}
+
+.cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.cards-3,.cards-2{grid-template-columns:minmax(0,1fr)}}
+.card,.price-box{min-width:0;overflow-wrap:anywhere}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.card h3{margin:0 0 8px;font-size:16.5px;color:#0f172a}
+.card p{margin:0 0 10px;font-size:14px;color:#475569}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#334155}
+.card li{margin-bottom:6px}
+
+.price-box{background:linear-gradient(180deg,#ffffff,#f8fafc);border:2px solid #2563eb;border-radius:14px;padding:24px;box-shadow:0 6px 24px rgba(37,99,235,.08)}
+.price-tag{font-size:34px;font-weight:800;color:#0f172a;letter-spacing:-.03em}
+.price-sub{font-size:13.5px;color:#475569;margin-top:2px}
+.fineprint{font-size:12.5px;color:#64748b;margin-top:12px;line-height:1.5}
+
+.compare-wrap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
+table.compare{width:100%;border-collapse:collapse;font-size:13.5px;min-width:580px}
+table.compare th,table.compare td{padding:11px 14px;border-bottom:1px solid #e2e8f0;text-align:left}
+table.compare th{background:#f8fafc;font-weight:700;color:#0f172a}
+table.compare tr:last-child td{border-bottom:none}
+
+.step-list{display:grid;gap:12px;counter-reset:st}
+.step-item{background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:16px 18px 16px 56px;position:relative}
+.step-item::before{counter-increment:st;content:counter(st);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.step-item h3{margin:0 0 4px;font-size:15.5px}
+.step-item p{margin:0;font-size:14px;color:#475569}
+
+.faq-list{display:grid;gap:10px}
+.faq-item{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px}
+.faq-item summary{cursor:pointer;font-weight:700;font-size:14.5px;color:#0f172a}
+.faq-item p{margin:8px 0 0;font-size:14px;color:#475569}
+
+.site-foot{background:#0f172a;color:#94a3b8;padding:30px 20px;margin-top:30px;font-size:13px}
+.site-foot-in{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+@media(max-width:760px){.site-foot-in{grid-template-columns:1fr}}
+.site-foot h4{margin:0 0 10px;color:#fff;font-size:14px}
+.site-foot a{color:#cbd5e1;display:block;margin-bottom:6px}
+.bread{font-size:12.5px;color:#94a3b8;margin-bottom:10px}
+.bread a{color:#93c5fd}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SplitMatch PDF","applicationCategory":"BusinessApplication","operatingSystem":"Windows, macOS, ChromeOS, Linux (Any modern browser)","description":"100% offline browser tool to split multi-page PDFs by visual text box, label/regex, or CSV roster match and automatically rename output files with zero cloud uploads.","url":"https://namanbajaj946-collab.github.io/splitmatch-pdf/","offers":{"@type":"Offer","price":"749","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://topmate.io/naman_bajaj10/2469395"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my invoices, pay stubs, or student records uploaded to any server?","acceptedAnswer":{"@type":"Answer","text":"No. SplitMatch PDF runs 100% inside your local browser tab using bundled JavaScript libraries. You can open DevTools (F12 → Network tab) while splitting a file to verify 0 bytes are transmitted. The paid Offline Studio HTML file even runs completely with Wi-Fi turned off."}},{"@type":"Question","name":"Does this work on scanned / image-only PDFs?","acceptedAnswer":{"@type":"Answer","text":"Text-based PDFs exported from QuickBooks, Gusto, ADP, Word, Excel, Google Docs, or PowerSchool work immediately. If your PDF was scanned on a copier as flat images with no selectable text, SplitMatch warns you automatically — run OCR first (Adobe Acrobat, Mac Preview, or free NAPS2), or use Fixed Pages mode."}},{"@type":"Question","name":"How does it handle multi-page invoices or scrambled PDFs?","acceptedAnswer":{"@type":"Answer","text":"In Visual Box mode, draw a box around the Invoice # or Account ID on Page 1. Consecutive pages with the same ID stay grouped together, and blank continuation pages automatically attach to the previous document. In CSV Roster Match mode, even scrambled or non-adjacent pages belonging to the same person are combined, missing people are listed, and unmatched pages are safely routed to _NEEDS_REVIEW/."}},{"@type":"Question","name":"Why is the price shown in INR (₹749)? What will US buyers pay?","acceptedAnswer":{"@type":"Answer","text":"It is sold by an independent maker in India through Topmate with country pricing turned OFF so overseas buyers are never marked up. At roughly ₹92/USD plus Topmate's published $0.50 international buyer fee, ₹749 works out to approximately $8.50–$9 USD one-time. Your card issuer sets the final exchange rate and may add a foreign transaction fee."}},{"@type":"Question","name":"Can I test if the offline HTML file works on my work laptop or school Chromebook before buying?","acceptedAnswer":{"@type":"Answer","text":"Yes — download the Free 3-File Offline Test ZIP right on this page. Extract it, open SplitMatch-PDF-Test.html locally, and test it on your own PDF first. You can even export your tested box settings (.json) and load them straight into the paid studio."}},{"@type":"Question","name":"What if the download fails or it does not work on my PDF?","acceptedAnswer":{"@type":"Answer","text":"Always test your own PDF right here or with the Free 3-File Offline Test ZIP first. If a paid download arrives damaged or does not behave as described, reply to your Topmate order confirmation email for help or a prompt refund."}}]}</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary navigation">
+  <div class="site-nav-in">
+    <a class="site-brand" href="">
+      <span class="sm-logo">SM</span>
+      <span>SplitMatch PDF</span>
+    </a>
+    <div class="site-links">
+      <a href="" class="active">Live Splitter</a>
+      <a href="split-pdf-invoices-by-number/">Invoices</a>
+      <a href="split-pdf-paystubs-by-employee/">Pay Stubs & W-2s</a>
+      <a href="split-pdf-certificates-by-name/">Certificates & Rosters</a>
+      <a class="site-cta-sm" href="https://topmate.io/naman_bajaj10/2469395" target="_blank" rel="noopener">Full Offline Studio (₹749 / ~$9)</a>
+    </div>
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-eyebrow"><span class="sm-dot"></span> 100% Browser-Local · Zero Cloud Uploads · No Subscription</div>
+    <h1>Automatically Split, Match &amp; Rename Multi-Page PDFs — Locally</h1>
+    <p class="lead">Turn one combined batch of invoices, pay stubs, 1099s, or certificates into cleanly named individual PDFs in seconds. Draw a box on Page 1 or paste a CSV roster. Your sensitive files never leave your computer.</p>
+    <div class="hero-btns">
+      <a class="btn btn-green" href="#tool">Try Live Tool Free Below</a>
+      <a class="btn btn-sec" href="SplitMatch-PDF-Test-ZIP.zip" download>Download Free 3-File Offline Test ZIP</a>
+      <a class="btn btn-primary" href="https://topmate.io/naman_bajaj10/2469395" target="_blank" rel="noopener">Buy Unlimited Offline Studio (₹749 / ~$9)</a>
+    </div>
+    <div class="hero-note">Works on Windows, Mac, and most Chromebooks · Test your real PDFs free before spending a penny.</div>
+  </div>
+</section>
+
+<section id="tool" class="sm-wrap" style="padding-top:26px">
+  <div class="sm-banner sm-banner-info" style="margin-bottom:16px">
+    <div><strong>Free Interactive Preview:</strong> Drop your own PDF (or click a 1-click sample) to preview <em>all</em> detected splits &amp; matches locally and export your first <strong>3 split PDFs</strong> free. Nothing is uploaded.</div>
+    <a class="btn btn-primary btn-sm" href="https://topmate.io/naman_bajaj10/2469395" target="_blank" rel="noopener">Unlock Unlimited Offline Studio</a>
+  </div>
+  
+  <div id="smStatusBanner" class="sm-banner sm-hidden" role="status" aria-live="polite"></div>
+
+  <div id="smDropZone" class="sm-drop">
+    <h2>Drop a Combined PDF to Split, Match &amp; Rename Locally</h2>
+    <p>Everything runs inside your browser memory — <strong>0 bytes uploaded</strong>. Works on text-based PDFs from QuickBooks, Gusto, ADP, Word, Excel, and PowerSchool.</p>
+    <input id="smFileInput" type="file" accept="application/pdf,.pdf" class="sm-hidden" />
+    <div class="sm-drop-actions">
+      <button type="button" id="smPickPdfBtn" class="btn btn-primary">Choose PDF File</button>
+      <button type="button" id="smSampleInvoices" class="btn btn-sec">Try 10-Page Invoices Demo</button>
+      <button type="button" id="smSamplePayroll" class="btn btn-sec">Try Scrambled Pay Stubs + CSV Roster</button>
+    </div>
+  </div>
+
+  <div id="smWorkspace" class="sm-hidden">
+    <div class="sm-file-bar">
+      <div class="sm-file-meta">
+        <span class="sm-dot"></span>
+        <span id="smFileName" class="sm-file-name"></span>
+        <span id="smFileMeta" style="color:#64748b"></span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="smChangePdfInput" type="file" accept="application/pdf,.pdf" class="sm-hidden" />
+        <button type="button" id="smChangePdfBtn" class="btn btn-sec btn-sm">Open Different PDF</button>
+        <button type="button" id="smSampleInvoices2" class="btn btn-ghost btn-sm">Invoices Demo</button>
+        <button type="button" id="smSamplePayroll2" class="btn btn-ghost btn-sm">Payroll + CSV Demo</button>
+      </div>
+    </div>
+
+    <div id="smScannedWarn" class="sm-banner sm-banner-warn sm-hidden">
+      <div><strong>Scanned / Image-Only PDF Detected:</strong> Almost no selectable text was found in this PDF. Text-based splitting needs a text layer — run OCR first (Adobe Acrobat, Mac Preview, or free NAPS2), or switch to <strong>Fixed Pages</strong> mode below.</div>
+    </div>
+
+    <div class="sm-grid">
+      <!-- LEFT: Visual PDF Page & Zone Selector -->
+      <div class="sm-card">
+        <div class="sm-card-head">
+          <h3>1. Visual Page &amp; Zone Selector</h3>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button type="button" id="smPrevPage" class="btn btn-sec btn-xs">← Prev</button>
+            <span id="smPageInfo" style="font-size:12px;font-weight:600;min-width:78px;text-align:center">Page 1</span>
+            <button type="button" id="smNextPage" class="btn btn-sec btn-xs">Next →</button>
+          </div>
+        </div>
+        <div class="sm-card-body">
+          <div class="sm-canvas-bar">
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" id="smTargetZ1" class="btn btn-primary btn-xs">Draw Zone 1 (Split Key)</button>
+              <button type="button" id="smTargetZ2" class="btn btn-sec btn-xs">Draw Zone 2 (Extra Name)</button>
+              <button type="button" id="smClearZ2" class="btn btn-ghost btn-xs">Clear Z2</button>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer">
+              <input type="checkbox" id="smToggleTextBoxes" /> Snap Boxes
+            </label>
+          </div>
+
+          <div id="smCanvasStage" class="sm-canvas-stage">
+            <div id="smCanvasWrap" class="sm-canvas-wrap">
+              <canvas id="smCanvas"></canvas>
+              <div id="smTextBoxes" class="sm-text-boxes"></div>
+              <div id="smOverlayZ1" class="sm-zone-box sm-zone-1 sm-hidden"><span class="sm-zone-lbl">Zone 1</span></div>
+              <div id="smOverlayZ2" class="sm-zone-box sm-zone-2 sm-hidden"><span class="sm-zone-lbl">Zone 2</span></div>
+            </div>
+          </div>
+
+          <div class="sm-zone-readout">
+            <div class="sm-zr-row">
+              <span style="color:#1d4ed8;font-weight:700">Zone 1 (this page):</span>
+              <span id="smZone1Val" class="sm-zr-val">—</span>
+            </div>
+            <div class="sm-zr-row">
+              <span style="color:#0f766e;font-weight:700">Zone 2 (optional):</span>
+              <span id="smZone2Val" class="sm-zr-val">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Split Rules, Naming & Live Output Table -->
+      <div>
+        <div class="sm-card">
+          <div class="sm-card-head">
+            <h3>2. Split &amp; Match Rules</h3>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              
+              <button type="button" id="smSavePreset" class="btn btn-sec btn-xs">Export Settings (.json)</button>
+            </div>
+          </div>
+          <div class="sm-card-body">
+            <div class="sm-tabs" role="tablist">
+              <button type="button" class="sm-tab active" data-mode="zone">Visual Box</button>
+              <button type="button" class="sm-tab" data-mode="label">Label / Regex</button>
+              <button type="button" class="sm-tab" data-mode="roster">CSV Roster Match</button>
+              <button type="button" class="sm-tab" data-mode="fixed">Fixed Pages</button>
+            </div>
+
+            <!-- Panel: Zone -->
+            <div id="smPanel_zone">
+              <p style="margin:0 0 8px;font-size:13px;color:#475569">Drag a blue box over the Invoice #, Account ID, or Name on the left. Consecutive pages with the same value stay together; a new PDF starts whenever the value changes.</p>
+              <label class="sm-check">
+                <input type="checkbox" id="smCarryBlank" checked />
+                <span><strong>Keep continuation pages attached</strong> when Zone 1 is blank on page 2, 3, etc.</span>
+              </label>
+            </div>
+
+            <!-- Panel: Label / Regex -->
+            <div id="smPanel_label" class="sm-hidden">
+              <div class="sm-row-2">
+                <div class="sm-field">
+                  <label for="smLabelRule">Label or Regex Pattern</label>
+                  <input id="smLabelRule" class="sm-input sm-mono" type="text" value="INVOICE #:\s*([A-Z0-9-]+)" />
+                  <small>Use parentheses <code>(...)</code> to capture the filename text.</small>
+                </div>
+                <div class="sm-field">
+                  <label for="smLabelBehavior">Split Trigger</label>
+                  <select id="smLabelBehavior" class="sm-select">
+                    <option value="value-change">Start new PDF when captured value changes</option>
+                    <option value="page-marker">Start new PDF on every page matching pattern</option>
+                  </select>
+                </div>
+              </div>
+              <div class="sm-chips">
+                <button type="button" class="sm-chip" data-label-preset="INVOICE #:\s*([A-Z0-9-]+)" data-label-beh="value-change">Invoice #:</button>
+                <button type="button" class="sm-chip" data-label-preset="EMPLOYEE ID:\s*([A-Z0-9-]+)" data-label-beh="value-change">Employee ID:</button>
+                <button type="button" class="sm-chip" data-label-preset="ACCOUNT #?:?\s*([A-Z0-9-]+)" data-label-beh="value-change">Account #:</button>
+                <button type="button" class="sm-chip" data-label-preset="Page\s+1\s+of\s+\d+" data-label-beh="page-marker">Split on "Page 1 of"</button>
+              </div>
+            </div>
+
+            <!-- Panel: CSV Roster -->
+            <div id="smPanel_roster" class="sm-hidden">
+              <div class="sm-field">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+                  <label for="smRosterInput" style="margin:0">Paste CSV / Excel Roster (or Upload CSV)</label>
+                  <label class="btn btn-sec btn-xs" style="margin:0;cursor:pointer">
+                    Upload CSV <input id="smRosterFile" type="file" accept=".csv,.tsv,.txt,text/csv" class="sm-hidden" />
+                  </label>
+                </div>
+                <textarea id="smRosterInput" class="sm-textarea" placeholder="EmployeeID,FullName,Department&#10;EMP-101,Elena Morales,Nursing&#10;EMP-102,Marcus Kowalski,Operations"></textarea>
+                <small id="smRosterCount">0 roster rows loaded · Handles accents (Sofía, Łukasz, Nguyễn) and "Last, First" order.</small>
+              </div>
+              <div class="sm-row-2">
+                <div class="sm-field">
+                  <label for="smRosterCol1">Primary Match Column</label>
+                  <select id="smRosterCol1" class="sm-select"></select>
+                </div>
+                <div class="sm-field">
+                  <label for="smRosterCol2">Backup ID Column (Optional)</label>
+                  <select id="smRosterCol2" class="sm-select"></select>
+                </div>
+              </div>
+              <label class="sm-check">
+                <input type="checkbox" id="smGroupNonAdj" checked />
+                <span><strong>Combine scrambled / non-adjacent pages</strong> belonging to the same person into one PDF</span>
+              </label>
+              <label class="sm-check">
+                <input type="checkbox" id="smIsolateReview" checked />
+                <span><strong>Safety Guardrail:</strong> Route unmatched or ambiguous pages into <code>_NEEDS_REVIEW/</code> so they are never misnamed</span>
+              </label>
+            </div>
+
+            <!-- Panel: Fixed Pages -->
+            <div id="smPanel_fixed" class="sm-hidden">
+              <div class="sm-row-2">
+                <div class="sm-field">
+                  <label for="smFixedN">Pages Per Output PDF</label>
+                  <input id="smFixedN" class="sm-input" type="number" min="1" max="500" value="1" />
+                </div>
+                <div class="sm-field">
+                  <label for="smFixedRenameBy">Auto-Rename Each Split From</label>
+                  <select id="smFixedRenameBy" class="sm-select">
+                    <option value="zone1">Visual Box (Zone 1)</option>
+                    <option value="label">Label / Regex Pattern</option>
+                    <option value="roster">CSV Roster Match</option>
+                    <option value="seq">Sequential (Part_01, Part_02...)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0" />
+
+            <!-- Filename Template -->
+            <div class="sm-row-2">
+              <div class="sm-field">
+                <label for="smTemplate">Output Filename Template</label>
+                <input id="smTemplate" class="sm-input sm-mono" type="text" value="{{Value}}" />
+                <div id="smTokenChips" class="sm-chips"></div>
+              </div>
+              <div class="sm-row-2" style="align-content:start">
+                <div class="sm-field">
+                  <label for="smSep">Space Style</label>
+                  <select id="smSep" class="sm-select">
+                    <option value="_">Underscore (_)</option>
+                    <option value="-">Hyphen (-)</option>
+                    <option value=" ">Keep Spaces</option>
+                  </select>
+                </div>
+                <div class="sm-field">
+                  <label for="smCase">Text Case</label>
+                  <select id="smCase" class="sm-select">
+                    <option value="keep">As Extracted</option>
+                    <option value="title">Title Case</option>
+                    <option value="upper">UPPERCASE</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <label class="sm-check">
+              <input type="checkbox" id="smAddPrefix" />
+              <span>Add zero-padded order prefix (<code>01_</code>, <code>02_</code>...) to keep files sorted in original batch order</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Dry-Run Output Table -->
+        <div class="sm-card">
+          <div class="sm-card-head">
+            <h3>3. Dry-Run Preview &amp; Safety Audit</h3>
+            <span style="font-size:12px;color:#64748b">Click any filename to edit inline before exporting</span>
+          </div>
+          <div class="sm-card-body">
+            <div id="smKpis" class="sm-kpis"></div>
+            <div id="smMissingBox" class="sm-missing-box sm-hidden"></div>
+            <div class="sm-table-wrap">
+              <table class="sm-table">
+                <thead>
+                  <tr>
+                    <th style="width:28px">✓</th>
+                    <th>Output Filename</th>
+                    <th>Pages</th>
+                    <th>Matched Value</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="smChunksBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="sm-export-bar">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" id="smExportZip" class="btn btn-green" disabled>Download Free 3-File Test ZIP</button>
+              <a href="https://topmate.io/naman_bajaj10/2469395" target="_blank" rel="noopener" class="btn btn-primary">Unlock Unlimited Offline Studio (₹749 / ~$9)</a>
+            </div>
+            <div style="font-size:12px;color:#64748b">Free test previews every page &amp; exports first 3 PDFs locally.</div>
+          </div>
+        </div>
+
+        <details class="sm-details">
+          <summary>Verify 100% Local Privacy (0 Bytes Sent Over Network)</summary>
+          <p>SplitMatch PDF bundles Mozilla PDF.js, pdf-lib, and fflate locally. Your PDFs, names, invoices, and CSV rosters stay inside your browser tab memory and are never uploaded to any server.</p>
+          <ul>
+            <li>Press <strong>F12</strong> (or Cmd+Option+I on Mac) → open the <strong>Network</strong> tab → run a split &amp; ZIP export. You will see <strong>0 outbound requests</strong>.</li>
+            <li>Download the Free 3-File Offline Test ZIP to verify opening the standalone HTML file locally with Wi-Fi turned off before purchasing.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="sec" style="padding-top:10px">
+  <h2>Why Teams Switch From Cloud Splitters &amp; $150+ Plugins</h2>
+  <p class="sub">Standard online splitters upload confidential payroll and client files to third-party servers — and still dump useless names like <code>document_page_1.pdf</code>.</p>
+  <div class="compare-wrap">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Free Online Splitters</th>
+          <th>Desktop Plugins (AutoSplit / PDFsam)</th>
+          <th style="color:#1d4ed8">SplitMatch PDF Offline Studio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Zero cloud upload (runs offline)</strong></td><td>No — uploads files to remote server</td><td>Yes (requires IT installer)</td><td><strong>Yes — single HTML file, works with Wi-Fi OFF</strong></td></tr>
+        <tr><td><strong>Visual box split on changing ID</strong></td><td>Rarely / paid monthly</td><td>Yes</td><td><strong>Yes — click &amp; drag on Page 1 + Zone 2</strong></td></tr>
+        <tr><td><strong>Scrambled PDF + CSV roster match</strong></td><td>No</td><td>No / complex scripting</td><td><strong>Yes — matches out-of-order &amp; Unicode names</strong></td></tr>
+        <tr><td><strong>Missing &amp; unmatched safety folder</strong></td><td>No</td><td>Limited</td><td><strong>Yes — isolates into <code>_NEEDS_REVIEW/</code> + Audit CSV</strong></td></tr>
+        <tr><td><strong>Price</strong></td><td>$5–$12/mo subscription</td><td>$69/yr – $299+</td><td><strong>₹749 (~$9 USD) one-time</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="cards-2">
+    <div class="card">
+      <h3>Test Before You Pay (Free)</h3>
+      <p>Verify SplitMatch PDF on your own machine and real documents first — zero signup, zero email required.</p>
+      <ul>
+        <li>Preview unlimited pages &amp; full dry-run filename table live above</li>
+        <li>Export your first <strong>3 split PDFs</strong> free to check lossless PDF quality</li>
+        <li><strong>Free 3-File Offline Test ZIP:</strong> packaged identically to the paid kit so corporate and school users can verify <code>file://</code> access works on managed laptops</li>
+        <li>Export your tested box coordinates (<code>.json</code>) to carry straight into the full studio</li>
+      </ul>
+      <div style="margin-top:16px">
+        <a class="btn btn-sec" href="SplitMatch-PDF-Test-ZIP.zip" download>Download Free 3-File Offline Test ZIP (701 KB)</a>
+      </div>
+    </div>
+
+    <div class="price-box">
+      <div style="font-size:12px;font-weight:700;color:#1d4ed8;text-transform:uppercase;letter-spacing:.05em">One-Time Purchase · No Subscription</div>
+      <div class="price-tag" style="margin-top:6px">₹749 <span style="font-size:18px;font-weight:600;color:#475569">(~$9 USD total)</span></div>
+      <div class="price-sub">Full Offline Studio ZIP · Unlimited pages, unlimited PDFs, forever</div>
+      <ul style="margin:14px 0 18px;padding-left:18px;font-size:14px;color:#1e293b">
+        <li><strong>Unlimited split PDFs per batch</strong> (50, 200, 500+ files in one ZIP)</li>
+        <li><strong>100% air-gapped HTML Studio</strong> — works offline on Windows, Mac &amp; Linux</li>
+        <li><strong>CSV / Excel Roster Match</strong> + Missing Person report + <code>_NEEDS_REVIEW/</code> isolation</li>
+        <li><strong><code>split-audit-log.csv</code></strong> included in every ZIP (Excel UTF-8 ready)</li>
+        <li><strong>Manual Merge ↑ / Split / Inline Edit</strong> + single-PDF reprint buttons</li>
+        <li><strong>Save &amp; Load Monthly Presets (<code>.json</code>)</strong> + 1-page Quick Start Guide PDF + sample test files</li>
+      </ul>
+      <a class="btn btn-primary" style="width:100%;padding:12px 16px;font-size:15px" href="https://topmate.io/naman_bajaj10/2469395" target="_blank" rel="noopener">Buy SplitMatch PDF Offline Studio on Topmate →</a>
+      <p class="fineprint">₹749 (~$8.50–$9 USD total including Topmate's published buyer fee; ₹759 in India). Country pricing is OFF. Sold by an independent maker in India via Topmate. Your bank sets the final exchange rate and may add a foreign transaction fee. Tip: use a personal email at checkout if a corporate/school filter blocks attachments.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Built for Real Office &amp; School Batches</h2>
+  <p class="sub">Pick your workflow for step-by-step setup tips and ready-made filename templates:</p>
+  <div class="cards-3">
+    <div class="card">
+      <h3>Invoice &amp; Statement Batches</h3>
+      <p>Split multi-page QuickBooks, Xero, or ERP invoice packets whenever the Invoice # changes, keeping continuation pages attached.</p>
+      <a href="split-pdf-invoices-by-number/">Read the Invoice Splitting Guide →</a>
+    </div>
+    <div class="card">
+      <h3>Pay Stubs, W-2s &amp; 1099s</h3>
+      <p>Keep confidential payroll and tax PDFs 100% off the cloud. Match against your employee CSV and catch missing packets automatically.</p>
+      <a href="split-pdf-paystubs-by-employee/">Read the Payroll &amp; Tax Guide →</a>
+    </div>
+    <div class="card">
+      <h3>Certificates &amp; Report Cards</h3>
+      <p>Fix scrambled mail-merge PDFs, handle accents and "Last, First" names, and isolate ambiguous matches safely before emailing families.</p>
+      <a href="split-pdf-certificates-by-name/">Read the Roster Matching Guide →</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec-narrow">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list" style="margin-top:14px">
+    <details class="faq-item"><summary>Are my invoices, pay stubs, or student records uploaded to any server?</summary><p>No. SplitMatch PDF runs 100% inside your local browser tab using bundled JavaScript libraries. You can open DevTools (F12 → Network tab) while splitting a file to verify 0 bytes are transmitted. The paid Offline Studio HTML file even runs completely with Wi-Fi turned off.</p></details>
+<details class="faq-item"><summary>Does this work on scanned / image-only PDFs?</summary><p>Text-based PDFs exported from QuickBooks, Gusto, ADP, Word, Excel, Google Docs, or PowerSchool work immediately. If your PDF was scanned on a copier as flat images with no selectable text, SplitMatch warns you automatically — run OCR first (Adobe Acrobat, Mac Preview, or free NAPS2), or use Fixed Pages mode.</p></details>
+<details class="faq-item"><summary>How does it handle multi-page invoices or scrambled PDFs?</summary><p>In Visual Box mode, draw a box around the Invoice # or Account ID on Page 1. Consecutive pages with the same ID stay grouped together, and blank continuation pages automatically attach to the previous document. In CSV Roster Match mode, even scrambled or non-adjacent pages belonging to the same person are combined, missing people are listed, and unmatched pages are safely routed to _NEEDS_REVIEW/.</p></details>
+<details class="faq-item"><summary>Why is the price shown in INR (₹749)? What will US buyers pay?</summary><p>It is sold by an independent maker in India through Topmate with country pricing turned OFF so overseas buyers are never marked up. At roughly ₹92/USD plus Topmate's published $0.50 international buyer fee, ₹749 works out to approximately $8.50–$9 USD one-time. Your card issuer sets the final exchange rate and may add a foreign transaction fee.</p></details>
+<details class="faq-item"><summary>Can I test if the offline HTML file works on my work laptop or school Chromebook before buying?</summary><p>Yes — download the Free 3-File Offline Test ZIP right on this page. Extract it, open SplitMatch-PDF-Test.html locally, and test it on your own PDF first. You can even export your tested box settings (.json) and load them straight into the paid studio.</p></details>
+<details class="faq-item"><summary>What if the download fails or it does not work on my PDF?</summary><p>Always test your own PDF right here or with the Free 3-File Offline Test ZIP first. If a paid download arrives damaged or does not behave as described, reply to your Topmate order confirmation email for help or a prompt refund.</p></details>
+  </div>
+</section>
+
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div>
+      <h4>SplitMatch PDF</h4>
+      <p style="margin:0 0 8px">100% browser-local PDF splitter, CSV roster matcher, and automatic renamer. Your PDFs stay on your device — zero cloud uploads, zero accounts, zero subscriptions.</p>
+      <p style="margin:0;font-size:12px">Built by an independent maker in India · Powered locally by open-source PDF.js (Apache-2.0), pdf-lib (MIT), and fflate (MIT).</p>
+    </div>
+    <div>
+      <h4>Guides &amp; Workflows</h4>
+      <a href="">Live Browser PDF Splitter</a>
+      <a href="split-pdf-invoices-by-number/">Split Invoice PDFs by Number</a>
+      <a href="split-pdf-paystubs-by-employee/">Split Pay Stubs &amp; 1099s Offline</a>
+      <a href="split-pdf-certificates-by-name/">Split Certificates by CSV Roster</a>
+    </div>
+    <div>
+      <h4>Try &amp; Download</h4>
+      <a href="SplitMatch-PDF-Test-ZIP.zip" download>Free 3-File Offline Test ZIP</a>
+      <a href="https://topmate.io/naman_bajaj10/2469395" target="_blank" rel="noopener">Buy Full Offline Studio (₹749 / ~$9)</a>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/fflate.min.js"></script>
+<script src="app.js" data-worker-src="vendor/pdf.worker.min.js"></script>
+
+</body>
+</html>
