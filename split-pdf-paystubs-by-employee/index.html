@@ -1,171 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Split Combined Pay Stubs, W-2s & 1099s by Employee Name Offline | SplitMatch PDF</title>
-<meta name="description" content="Split combined payroll stubs, W-2s, and 1099 PDFs by employee name or ID with zero cloud upload. Match against your HR CSV roster, flag missing employees, and isolate stray pages." />
-<link rel="canonical" href="https://namanbajaj946-collab.github.io/splitmatch-pdf/split-pdf-paystubs-by-employee/" />
-<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-<meta name="google-site-verification" content="VFslPda8jAGCBTpextHt4PnFgvrqcCRl080s1qgsGRo" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Split Combined Pay Stubs, W-2s & 1099s by Employee Name Offline | SplitMatch PDF" />
-<meta property="og:description" content="Split combined payroll stubs, W-2s, and 1099 PDFs by employee name or ID with zero cloud upload. Match against your HR CSV roster, flag missing employees, and isolate stray pages." />
-<meta property="og:url" content="https://namanbajaj946-collab.github.io/splitmatch-pdf/split-pdf-paystubs-by-employee/" />
-<meta property="og:image" content="https://namanbajaj946-collab.github.io/splitmatch-pdf/share.png" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Split Combined Pay Stubs, W-2s & 1099s by Employee Name Offline | SplitMatch PDF" />
-<meta name="twitter:description" content="Split combined payroll stubs, W-2s, and 1099 PDFs by employee name or ID with zero cloud upload. Match against your HR CSV roster, flag missing employees, and isolate stray pages." />
-<meta name="twitter:image" content="https://namanbajaj946-collab.github.io/splitmatch-pdf/share.png" />
-<link rel="stylesheet" href="../studio.css" />
-<style>
-.site-nav{background:#0f172a;color:#fff;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:40}
-.site-nav-in{max-width:1260px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.site-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:17px;text-decoration:none}
-.site-brand:hover{text-decoration:none}
-.site-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13.5px}
-.site-links a{color:#cbd5e1;font-weight:600}
-.site-links a:hover,.site-links a.active{color:#fff;text-decoration:none}
-.site-cta-sm{background:#2563eb;color:#fff!important;padding:7px 13px;border-radius:8px}
-.site-cta-sm:hover{background:#1d4ed8}
-
-.hero{background:linear-gradient(180deg,#0f172a 0%,#172554 100%);color:#fff;padding:40px 20px 36px}
-.hero-in{max-width:1160px;margin:0 auto}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.45);color:#a7f3d0;font-size:12.5px;font-weight:700;margin-bottom:14px}
-.hero h1{margin:0 0 12px;font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.025em;max-width:880px}
-.hero p.lead{margin:0 0 22px;font-size:clamp(15.5px,1.8vw,18px);color:#cbd5e1;max-width:780px}
-.hero-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.hero-note{margin-top:14px;font-size:12.5px;color:#94a3b8}
-
-.sec{max-width:1160px;margin:0 auto;padding:34px 20px}
-.sec-narrow{max-width:960px;margin:0 auto;padding:34px 20px}
-.sec h2{margin:0 0 10px;font-size:clamp(22px,2.8vw,29px);letter-spacing:-.02em;color:#0f172a}
-.sec p.sub{margin:0 0 22px;color:#475569;font-size:15px;max-width:760px}
-
-.cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.cards-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media(max-width:860px){.cards-3,.cards-2{grid-template-columns:minmax(0,1fr)}}
-.card,.price-box{min-width:0;overflow-wrap:anywhere}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
-.card h3{margin:0 0 8px;font-size:16.5px;color:#0f172a}
-.card p{margin:0 0 10px;font-size:14px;color:#475569}
-.card ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#334155}
-.card li{margin-bottom:6px}
-
-.price-box{background:linear-gradient(180deg,#ffffff,#f8fafc);border:2px solid #2563eb;border-radius:14px;padding:24px;box-shadow:0 6px 24px rgba(37,99,235,.08)}
-.price-tag{font-size:34px;font-weight:800;color:#0f172a;letter-spacing:-.03em}
-.price-sub{font-size:13.5px;color:#475569;margin-top:2px}
-.fineprint{font-size:12.5px;color:#64748b;margin-top:12px;line-height:1.5}
-
-.compare-wrap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
-table.compare{width:100%;border-collapse:collapse;font-size:13.5px;min-width:580px}
-table.compare th,table.compare td{padding:11px 14px;border-bottom:1px solid #e2e8f0;text-align:left}
-table.compare th{background:#f8fafc;font-weight:700;color:#0f172a}
-table.compare tr:last-child td{border-bottom:none}
-
-.step-list{display:grid;gap:12px;counter-reset:st}
-.step-item{background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:16px 18px 16px 56px;position:relative}
-.step-item::before{counter-increment:st;content:counter(st);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-.step-item h3{margin:0 0 4px;font-size:15.5px}
-.step-item p{margin:0;font-size:14px;color:#475569}
-
-.faq-list{display:grid;gap:10px}
-.faq-item{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px}
-.faq-item summary{cursor:pointer;font-weight:700;font-size:14.5px;color:#0f172a}
-.faq-item p{margin:8px 0 0;font-size:14px;color:#475569}
-
-.site-foot{background:#0f172a;color:#94a3b8;padding:30px 20px;margin-top:30px;font-size:13px}
-.site-foot-in{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
-@media(max-width:760px){.site-foot-in{grid-template-columns:1fr}}
-.site-foot h4{margin:0 0 10px;color:#fff;font-size:14px}
-.site-foot a{color:#cbd5e1;display:block;margin-bottom:6px}
-.bread{font-size:12.5px;color:#94a3b8;margin-bottom:10px}
-.bread a{color:#93c5fd}
-</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SplitMatch PDF","item":"https://namanbajaj946-collab.github.io/splitmatch-pdf/"},{"@type":"ListItem","position":2,"name":"Split Pay Stubs & W-2s Offline","item":"https://namanbajaj946-collab.github.io/splitmatch-pdf/split-pdf-paystubs-by-employee/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to Split Combined Pay Stubs or W-2s by Employee Name Without Cloud Uploads","step":[{"@type":"HowToStep","name":"Open SplitMatch PDF locally","text":"Open the standalone HTML studio in Chrome, Edge, or Safari (optional: disconnect Wi-Fi for full air-gap privacy)."},{"@type":"HowToStep","name":"Drop your payroll or tax batch PDF","text":"Load the combined pay stubs, W-2, or 1099 PDF exported from Gusto, ADP, Paychex, or QuickBooks Payroll."},{"@type":"HowToStep","name":"Paste your employee CSV roster or draw an ID box","text":"Match every page against Employee ID and Full Name, flag missing workers, and isolate unmatched cover sheets into _NEEDS_REVIEW/."},{"@type":"HowToStep","name":"Export individual employee PDFs + Audit CSV","text":"Download one ZIP containing cleanly named files like EMP-101_Elena_Morales_PayStub.pdf plus split-audit-log.csv."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it actually safe for sensitive payroll, W-2, and 1099 PDFs?","acceptedAnswer":{"@type":"Answer","text":"Unlike web converters that upload your file to a remote server, SplitMatch PDF runs 100% locally inside your browser. With the paid Offline Studio HTML file, you can literally turn off Wi-Fi before dropping your payroll PDF and verify 0 outbound requests in Chrome or Edge DevTools (F12 → Network)."}},{"@type":"Question","name":"What happens if a stray cover sheet or HR memo is inside the payroll PDF?","acceptedAnswer":{"@type":"Answer","text":"When using CSV Roster Match mode with Safety Guardrail enabled, any page that does not match an employee on your roster is automatically placed inside _NEEDS_REVIEW/ rather than guessed or appended to someone else's pay stub."}},{"@type":"Question","name":"Can it tell me if an employee from my roster is missing from the PDF batch?","acceptedAnswer":{"@type":"Answer","text":"Yes. SplitMatch PDF compares your matched pages against your full CSV roster and displays an explicit warning listing every missing employee, plus logs them at the bottom of split-audit-log.csv."}},{"@type":"Question","name":"What if an employee has two non-adjacent pages (like a pay stub + bonus addendum)?","acceptedAnswer":{"@type":"Answer","text":"Keep 'Combine scrambled / non-adjacent pages belonging to the same person' enabled. Both pages are merged into one clean PDF named with that employee's ID and full name."}}]}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Split a PDF of pay stubs by employee | SplitMatch PDF</title>
+<meta name="description" content="Split one payroll PDF into a file for each employee, matched to your staff list by name or ID. Finds missing people and stray pages. Runs in your browser, so nothing is uploaded.">
+<link rel="canonical" href="https://namanbajaj946-collab.github.io/splitmatch-pdf/split-pdf-paystubs-by-employee/">
+<meta name="google-site-verification" content="VFslPda8jAGCBTpextHt4PnFgvrqcCRl080s1qgsGRo">
+<meta property="og:type" content="website"><meta property="og:title" content="Split a PDF of pay stubs by employee"><meta property="og:description" content="Split one payroll PDF into a file for each employee, matched to your staff list by name or ID. Finds missing people and stray pages. Runs in your browser, so nothing is uploaded."><meta property="og:url" content="https://namanbajaj946-collab.github.io/splitmatch-pdf/split-pdf-paystubs-by-employee/"><meta property="og:image" content="https://namanbajaj946-collab.github.io/splitmatch-pdf/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/atkinson-hyperlegible-next-latin-wght-normal-VX3WN42K.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SplitMatch PDF","applicationCategory":"BusinessApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","description":"Split one payroll PDF into a file for each employee, matched to your staff list by name or ID. Finds missing people and stray pages. Runs in your browser, so nothing is uploaded.","url":"https://namanbajaj946-collab.github.io/splitmatch-pdf/split-pdf-paystubs-by-employee/","offers":{"@type":"Offer","price":"749","priceCurrency":"INR","url":"https://topmate.io/naman_bajaj10/2469395"}}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../app.css?v=b3d74199a9">
 </head>
-<body>
-<nav class="site-nav" aria-label="Primary navigation">
-  <div class="site-nav-in">
-    <a class="site-brand" href="../">
-      <span class="sm-logo">SM</span>
-      <span>SplitMatch PDF</span>
-    </a>
-    <div class="site-links">
-      <a href="../">Live Splitter</a>
-      <a href="../split-pdf-invoices-by-number/">Invoices</a>
-      <a href="../split-pdf-paystubs-by-employee/" class="active">Pay Stubs & W-2s</a>
-      <a href="../split-pdf-certificates-by-name/">Certificates & Rosters</a>
-      <a class="site-cta-sm" href="https://topmate.io/naman_bajaj10/2469395" target="_blank" rel="noopener">Full Offline Studio (₹749 / ~$9)</a>
-    </div>
-  </div>
-</nav>
-
-
-<section class="hero">
+<body data-sample="paystubs">
+<div id="site">
+<header class="top mat"><a class="home" href="../"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3h14l6 6v4.2L6 17.6z" fill="#fff"/><path d="M6 21.4 26 17v12H6z" fill="#fff"/><path d="M10 9.4h10.5v3.2L10 14.9z" fill="#ffe45c"/><path d="M10 24h9" stroke="#0f5c4c" stroke-width="2" stroke-linecap="round"/></svg><span>SplitMatch PDF</span></a><nav aria-label="Pages"><a href="../split-pdf-invoices-by-number/">Invoices</a><a href="../split-pdf-paystubs-by-employee/" aria-current="page">Pay stubs</a><a href="../split-pdf-certificates-by-name/">Certificates</a><a href="#price">Price</a></nav></header>
+<main>
+<section class="hero mat">
   <div class="hero-in">
-    <div class="bread"><a href="../">SplitMatch PDF</a> &rsaquo; Payroll, HR &amp; Tax Forms</div>
-    <h1>Split Combined Pay Stubs, W-2s &amp; 1099s by Employee Name — Offline</h1>
-    <p class="lead">Never upload employee SSNs, wages, or tax forms to a free online PDF converter. Split, match against your HR CSV roster, catch missing packets, and rename every file 100% locally with Wi-Fi turned off.</p>
-    <div class="hero-btns">
-      <a class="btn btn-green" href="../?demo=payroll#tool">Try Scrambled Pay Stubs + CSV Demo →</a>
-      <a class="btn btn-sec" href="../SplitMatch-PDF-Test-ZIP.zip" download>Free 3-File Offline Test ZIP</a>
-      <a class="btn btn-primary" href="https://topmate.io/naman_bajaj10/2469395" target="_blank" rel="noopener">Full Offline Studio (₹749 / ~$9)</a>
+    <div class="hero-say">
+      <h1>Split a PDF of pay stubs by employee</h1>
+      <p class="lead">Give SplitMatch the payroll PDF and your staff list. Each person gets one file with their pages, even when the pages are out of order. You see who is missing before anything is sent.</p>
+    </div>
+    <div class="hero-do">
+      <button type="button" class="drop" data-choose><span class="drop-title"><span class="for-mouse">Drop a PDF here</span><span class="for-touch">Choose a PDF</span></span><span class="drop-sub"><span class="for-mouse">or click to choose one</span><span class="for-touch">from your phone or tablet</span></span></button>
+      <div id="trouble"></div>
+      <p class="tries"><span>No PDF handy? Try sample</span> <button type="button" class="text-btn" data-sample-open="invoices">invoices</button> <button type="button" class="text-btn" data-sample-open="paystubs">pay stubs</button> <button type="button" class="text-btn" data-sample-open="certificates">certificates</button></p>
+      <noscript><p class="lead">The tool needs JavaScript. Turn it on for this page, then reload.</p></noscript>
     </div>
   </div>
+  <figure class="ribbon ribbon-paystubs" role="img" aria-label="Seven pay stub pages sorted into four employees’ files, with one stray page set aside."><div class="ribbon-in"><div class="cut" style="--i:0"><div class="cut-pages"><span class="pg" style="--p:0"><img src="../art/paystubs-3.webp" width="612" height="792" alt="" decoding="async"><i class="mark h1" style="left:40.85%;top:14.82%;width:8.85%;height:1.74%"></i><i class="mark h0" style="left:10.46%;top:14.82%;width:14.28%;height:1.74%"></i></span><span class="pg" style="--p:1"><img src="../art/paystubs-7.webp" width="612" height="792" alt="" decoding="async"><i class="mark h1" style="left:40.85%;top:14.82%;width:8.85%;height:1.74%"></i><i class="mark h0" style="left:10.46%;top:14.82%;width:14.28%;height:1.74%"></i></span></div><p class="cut-name"><mark class="h0 nb">Morales, Elena</mark>_<wbr><mark class="h1 nb">EMP-101</mark><span class="ext">.pdf</span></p></div><div class="cut" style="--i:1"><div class="cut-pages"><span class="pg" style="--p:2"><img src="../art/paystubs-6.webp" width="612" height="792" alt="" decoding="async"><i class="mark h1" style="left:40.85%;top:14.82%;width:8.85%;height:1.74%"></i><i class="mark h0" style="left:10.46%;top:14.82%;width:17.23%;height:1.74%"></i></span></div><p class="cut-name"><mark class="h0 nb">Kowalski, Marcus</mark>_<wbr><mark class="h1 nb">EMP-102</mark><span class="ext">.pdf</span></p></div><div class="cut" style="--i:2"><div class="cut-pages"><span class="pg" style="--p:3"><img src="../art/paystubs-1.webp" width="612" height="792" alt="" decoding="async"><i class="mark h1" style="left:40.85%;top:14.82%;width:8.85%;height:1.74%"></i><i class="mark h0" style="left:10.46%;top:14.82%;width:13.33%;height:1.74%"></i></span><span class="pg" style="--p:4"><img src="../art/paystubs-2.webp" width="612" height="792" alt="" decoding="async"><i class="mark h1" style="left:40.85%;top:14.82%;width:8.85%;height:1.74%"></i><i class="mark h0" style="left:10.46%;top:14.82%;width:13.33%;height:1.74%"></i></span></div><p class="cut-name"><mark class="h0 nb">Nguyen, Minh</mark>_<wbr><mark class="h1 nb">EMP-103</mark><span class="ext">.pdf</span></p></div><div class="cut" style="--i:3"><div class="cut-pages"><span class="pg" style="--p:5"><img src="../art/paystubs-4.webp" width="612" height="792" alt="" decoding="async"><i class="mark h1" style="left:40.85%;top:14.82%;width:8.85%;height:1.74%"></i><i class="mark h0" style="left:10.46%;top:14.82%;width:15.70%;height:1.74%"></i></span></div><p class="cut-name"><mark class="h0 nb">Brooks, Hannah</mark>_<wbr><mark class="h1 nb">EMP-104</mark><span class="ext">.pdf</span></p></div><div class="cut cut-aside" style="--i:4"><div class="cut-pages"><span class="pg" style="--p:6"><img src="../art/paystubs-5.webp" width="612" height="792" alt="" loading="lazy" decoding="async"></span></div><p class="cut-name">Set aside: names nobody on the list</p></div></div></figure>
 </section>
 
-<section class="sec-narrow">
-  <h2>Built-In Safety Guardrails for HR, Payroll &amp; CPA Offices</h2>
-  <p class="sub">Sending one employee another worker's pay stub or 1099 is a nightmare. SplitMatch PDF adds three verification checks before you download a single file:</p>
-  <div class="cards-3" style="margin-bottom:26px">
-    <div class="card">
-      <h3>0-Byte Air-Gap Privacy</h3>
-      <p>Zero server uploads, zero third-party scripts, zero login. Press <strong>F12 → Network</strong> to prove zero data leaves your office PC.</p>
-    </div>
-    <div class="card">
-      <h3>Missing &amp; Duplicate Alerts</h3>
-      <p>Automatically highlights anyone on your CSV roster who never appeared in the PDF — and flags pages matching two different employees as <strong>Ambiguous</strong>.</p>
-    </div>
-    <div class="card">
-      <h3><code>_NEEDS_REVIEW/</code> Isolation</h3>
-      <p>Cover pages, HR memos, and unmatched pages are quarantined into a separate review folder inside your ZIP so they are never misnamed.</p>
-    </div>
-  </div>
-
-  <h2>Payroll &amp; Year-End Tax FAQ</h2>
-  <div class="faq-list" style="margin-top:14px">
-    <details class="faq-item"><summary>Is it actually safe for sensitive payroll, W-2, and 1099 PDFs?</summary><p>Unlike web converters that upload your file to a remote server, SplitMatch PDF runs 100% locally inside your browser. With the paid Offline Studio HTML file, you can literally turn off Wi-Fi before dropping your payroll PDF and verify 0 outbound requests in Chrome or Edge DevTools (F12 → Network).</p></details>
-<details class="faq-item"><summary>What happens if a stray cover sheet or HR memo is inside the payroll PDF?</summary><p>When using CSV Roster Match mode with Safety Guardrail enabled, any page that does not match an employee on your roster is automatically placed inside _NEEDS_REVIEW/ rather than guessed or appended to someone else's pay stub.</p></details>
-<details class="faq-item"><summary>Can it tell me if an employee from my roster is missing from the PDF batch?</summary><p>Yes. SplitMatch PDF compares your matched pages against your full CSV roster and displays an explicit warning listing every missing employee, plus logs them at the bottom of split-audit-log.csv.</p></details>
-<details class="faq-item"><summary>What if an employee has two non-adjacent pages (like a pay stub + bonus addendum)?</summary><p>Keep 'Combine scrambled / non-adjacent pages belonging to the same person' enabled. Both pages are merged into one clean PDF named with that employee's ID and full name.</p></details>
-  </div>
+<section class="how">
+  <div class="how-say"><h2>Matched to your list, not guessed</h2><p>Paste rows from Excel or Google Sheets, or drop in a CSV or Excel file. SplitMatch looks for each person’s ID and name on every page.</p><p>Your list can say “Morales, Elena” while the pay stub says “Elena M. Morales”. They are still matched.</p><p><button type="button" class="btn btn-ink" data-sample-open="paystubs">Open this sample</button></p></div>
+  <img class="how-pic" src="../art/tool-paystubs.webp" width="2000" height="1250" alt="Sample pay stubs matched to a staff list. Four files are ready, page 5 names nobody on the list, and Jordan Patel has no page." loading="lazy">
 </section>
 
+<section class="points wrap"><div><h3>Pages out of order are fine</h3><p>If someone’s bonus page is at the back of the PDF, it goes in the same file as their pay stub.</p></div><div><h3>Names that look alike stay apart</h3><p>Ann Lee and Ann Lee Smith are two people. When a page could belong to more than one person, it is set aside and you choose.</p></div><div><h3>Social Security numbers stay out of names</h3><p>SplitMatch never suggests a Social Security or tax number for a file name, even when it can read one on the page.</p></div><div><h3>No list? It still works</h3><p>Split by the employee ID or name on the page instead. The list is what tells you who is missing.</p></div></section>
 
-<footer class="site-foot">
-  <div class="site-foot-in">
-    <div>
-      <h4>SplitMatch PDF</h4>
-      <p style="margin:0 0 8px">100% browser-local PDF splitter, CSV roster matcher, and automatic renamer. Your PDFs stay on your device — zero cloud uploads, zero accounts, zero subscriptions.</p>
-      <p style="margin:0;font-size:12px">Built by an independent maker in India · Powered locally by open-source PDF.js (Apache-2.0), pdf-lib (MIT), and fflate (MIT).</p>
-    </div>
-    <div>
-      <h4>Guides &amp; Workflows</h4>
-      <a href="../">Live Browser PDF Splitter</a>
-      <a href="../split-pdf-invoices-by-number/">Split Invoice PDFs by Number</a>
-      <a href="../split-pdf-paystubs-by-employee/">Split Pay Stubs &amp; 1099s Offline</a>
-      <a href="../split-pdf-certificates-by-name/">Split Certificates by CSV Roster</a>
-    </div>
-    <div>
-      <h4>Try &amp; Download</h4>
-      <a href="../SplitMatch-PDF-Test-ZIP.zip" download>Free 3-File Offline Test ZIP</a>
-      <a href="https://topmate.io/naman_bajaj10/2469395" target="_blank" rel="noopener">Buy Full Offline Studio (₹749 / ~$9)</a>
-    </div>
-  </div>
-</footer>
 
+
+<section class="clean"><div class="wrap two">
+  <div><h2>Only their pages are in their file</h2>
+    <p>A PDF page can point to other pages, through links, repeated form fields or a shared list of images. A plain page copy follows those pointers and buries the other pages inside the file, where nobody sees them.</p>
+    <p>SplitMatch removes the pointers and counts the pages in each finished file. Then it opens the file again and compares its words with your original.</p>
+    </div>
+  <figure class="inside"><figcaption>One pay stub taken out of our three-page test PDF</figcaption>
+    <div class="inside-row">
+      <div><div class="stack"><span class="slip">Elena Morales<b>Salary 4,310.25</b></span><span class="slip hid">Marcus Kowalski<b>Salary 3,120.80</b></span><span class="slip hid">Hannah Brooks<b>Salary 5,275.40</b></span></div><p><b>Plain page copy</b>Two more people’s pay is hidden in Elena’s file</p></div>
+      <div><div class="stack"><span class="slip">Elena Morales<b>Salary 4,310.25</b></span></div><p><b>SplitMatch</b>Only Elena’s page</p></div>
+    </div></figure>
+</div></section>
+
+<section class="price" id="price">
+  <div class="price-free"><h2>Free, in your browser</h2><ul class="plain"><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Open any PDF and see every file it would make</li><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Change the split and the names as often as you like</li><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Match pages to your list</li><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Download the first 3 files from each PDF</li></ul><p><button type="button" class="btn btn-ink big-btn" data-choose>Choose a PDF</button></p><p class="small">Prefer to try it offline? <a href="../SplitMatch-PDF-Free.zip" download>Download the free version</a>, one file that opens in your browser.</p></div>
+  <div class="price-full mat"><h2>Full version, about $9 once</h2><ul class="plain"><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Download every file, from every PDF</li><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Save a setup and open it again next month</li><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>A log of which page went into which file</li><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Doubtful pages in a folder of their own</li><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>One file you keep, for Windows, Mac or Chromebook, that works offline</li></ul><p><a class="btn btn-white big-btn" href="https://topmate.io/naman_bajaj10/2469395" target="_blank" rel="noopener">Buy on Topmate</a></p><p class="small">₹749 at checkout on Topmate, plus Topmate’s small fee. Topmate takes the payment and sends the download. Try your own PDF free first. If it splits here, the full version will split it too.</p></div>
+</section>
+<section class="faq wrap"><h2>Before you start</h2><div class="faq-list"><div><h3>Is it safe to use with payroll?</h3><p>Your PDF and your list stay in this tab. The page tells your browser to block every outgoing connection, so there is nowhere for them to go. To check, load this page, turn off Wi-Fi, then split something. Still look through the files before you send them.</p></div><div><h3>My PDF is locked or needs a password.</h3><p>SplitMatch tells you, rather than making files that won’t open. Open the PDF, choose Print, then Save as PDF, and use that copy.</p></div><div><h3>Does it email the pay stubs?</h3><p>No. It gives you one file per person in a ZIP. You send them the way you do now.</p></div><div><h3>Does it work on scans?</h3><p>Only by page count. A scan is a picture with no words in it. Run it through text recognition (OCR) first, then drop in the new copy. A quick test: if you can select the words in your PDF with the mouse, SplitMatch can read them.</p></div><div><h3>How long a PDF can it take?</h3><p>Our 1,000-page test PDF, with 500 documents in it, works. Very long files depend on your computer’s memory, because all the work happens there.</p></div><div><h3>Does the full version need internet?</h3><p>No. It is one HTML file you keep on your computer. Open it in Chrome, Edge or Safari.</p></div></div></section>
+</main>
+<footer class="foot mat"><p class="home"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3h14l6 6v4.2L6 17.6z" fill="#fff"/><path d="M6 21.4 26 17v12H6z" fill="#fff"/><path d="M10 9.4h10.5v3.2L10 14.9z" fill="#ffe45c"/><path d="M10 24h9" stroke="#0f5c4c" stroke-width="2" stroke-linecap="round"/></svg><span>SplitMatch PDF</span></p><nav aria-label="More pages"><a href="../">Home</a><a href="../split-pdf-invoices-by-number/">Split a PDF of invoices by invoice number</a><a href="../split-pdf-certificates-by-name/">Split a PDF of certificates by name</a><a href="../licenses.txt">Licenses</a><a href="https://topmate.io/naman_bajaj10/2469395" rel="noopener">Topmate page</a></nav></footer>
+</div>
+<div id="app"></div><div id="pops"></div>
+<script type="module" src="../app.js?v=8be21452f4"></script>
 </body>
 </html>

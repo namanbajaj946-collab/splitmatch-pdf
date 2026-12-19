@@ -1,162 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Split Scrambled PDF Certificates & Report Cards by Student Roster CSV | SplitMatch PDF</title>
-<meta name="description" content="Split mail-merged certificates, student report cards, and training packets into individually named PDFs using your CSV roster — even when pages are out of order or multi-page." />
-<link rel="canonical" href="https://namanbajaj946-collab.github.io/splitmatch-pdf/split-pdf-certificates-by-name/" />
-<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-<meta name="google-site-verification" content="VFslPda8jAGCBTpextHt4PnFgvrqcCRl080s1qgsGRo" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Split Scrambled PDF Certificates & Report Cards by Student Roster CSV | SplitMatch PDF" />
-<meta property="og:description" content="Split mail-merged certificates, student report cards, and training packets into individually named PDFs using your CSV roster — even when pages are out of order or multi-page." />
-<meta property="og:url" content="https://namanbajaj946-collab.github.io/splitmatch-pdf/split-pdf-certificates-by-name/" />
-<meta property="og:image" content="https://namanbajaj946-collab.github.io/splitmatch-pdf/share.png" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Split Scrambled PDF Certificates & Report Cards by Student Roster CSV | SplitMatch PDF" />
-<meta name="twitter:description" content="Split mail-merged certificates, student report cards, and training packets into individually named PDFs using your CSV roster — even when pages are out of order or multi-page." />
-<meta name="twitter:image" content="https://namanbajaj946-collab.github.io/splitmatch-pdf/share.png" />
-<link rel="stylesheet" href="../studio.css" />
-<style>
-.site-nav{background:#0f172a;color:#fff;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:40}
-.site-nav-in{max-width:1260px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.site-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:17px;text-decoration:none}
-.site-brand:hover{text-decoration:none}
-.site-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13.5px}
-.site-links a{color:#cbd5e1;font-weight:600}
-.site-links a:hover,.site-links a.active{color:#fff;text-decoration:none}
-.site-cta-sm{background:#2563eb;color:#fff!important;padding:7px 13px;border-radius:8px}
-.site-cta-sm:hover{background:#1d4ed8}
-
-.hero{background:linear-gradient(180deg,#0f172a 0%,#172554 100%);color:#fff;padding:40px 20px 36px}
-.hero-in{max-width:1160px;margin:0 auto}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.45);color:#a7f3d0;font-size:12.5px;font-weight:700;margin-bottom:14px}
-.hero h1{margin:0 0 12px;font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.025em;max-width:880px}
-.hero p.lead{margin:0 0 22px;font-size:clamp(15.5px,1.8vw,18px);color:#cbd5e1;max-width:780px}
-.hero-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.hero-note{margin-top:14px;font-size:12.5px;color:#94a3b8}
-
-.sec{max-width:1160px;margin:0 auto;padding:34px 20px}
-.sec-narrow{max-width:960px;margin:0 auto;padding:34px 20px}
-.sec h2{margin:0 0 10px;font-size:clamp(22px,2.8vw,29px);letter-spacing:-.02em;color:#0f172a}
-.sec p.sub{margin:0 0 22px;color:#475569;font-size:15px;max-width:760px}
-
-.cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.cards-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media(max-width:860px){.cards-3,.cards-2{grid-template-columns:minmax(0,1fr)}}
-.card,.price-box{min-width:0;overflow-wrap:anywhere}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
-.card h3{margin:0 0 8px;font-size:16.5px;color:#0f172a}
-.card p{margin:0 0 10px;font-size:14px;color:#475569}
-.card ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#334155}
-.card li{margin-bottom:6px}
-
-.price-box{background:linear-gradient(180deg,#ffffff,#f8fafc);border:2px solid #2563eb;border-radius:14px;padding:24px;box-shadow:0 6px 24px rgba(37,99,235,.08)}
-.price-tag{font-size:34px;font-weight:800;color:#0f172a;letter-spacing:-.03em}
-.price-sub{font-size:13.5px;color:#475569;margin-top:2px}
-.fineprint{font-size:12.5px;color:#64748b;margin-top:12px;line-height:1.5}
-
-.compare-wrap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
-table.compare{width:100%;border-collapse:collapse;font-size:13.5px;min-width:580px}
-table.compare th,table.compare td{padding:11px 14px;border-bottom:1px solid #e2e8f0;text-align:left}
-table.compare th{background:#f8fafc;font-weight:700;color:#0f172a}
-table.compare tr:last-child td{border-bottom:none}
-
-.step-list{display:grid;gap:12px;counter-reset:st}
-.step-item{background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:16px 18px 16px 56px;position:relative}
-.step-item::before{counter-increment:st;content:counter(st);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-.step-item h3{margin:0 0 4px;font-size:15.5px}
-.step-item p{margin:0;font-size:14px;color:#475569}
-
-.faq-list{display:grid;gap:10px}
-.faq-item{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px}
-.faq-item summary{cursor:pointer;font-weight:700;font-size:14.5px;color:#0f172a}
-.faq-item p{margin:8px 0 0;font-size:14px;color:#475569}
-
-.site-foot{background:#0f172a;color:#94a3b8;padding:30px 20px;margin-top:30px;font-size:13px}
-.site-foot-in{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
-@media(max-width:760px){.site-foot-in{grid-template-columns:1fr}}
-.site-foot h4{margin:0 0 10px;color:#fff;font-size:14px}
-.site-foot a{color:#cbd5e1;display:block;margin-bottom:6px}
-.bread{font-size:12.5px;color:#94a3b8;margin-bottom:10px}
-.bread a{color:#93c5fd}
-</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SplitMatch PDF","item":"https://namanbajaj946-collab.github.io/splitmatch-pdf/"},{"@type":"ListItem","position":2,"name":"Split Certificates by CSV Roster","item":"https://namanbajaj946-collab.github.io/splitmatch-pdf/split-pdf-certificates-by-name/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to Split Scrambled PDF Certificates or Report Cards Using a CSV Roster","step":[{"@type":"HowToStep","name":"Drop your merged certificates or report cards PDF","text":"Load the combined PDF locally inside your browser — student names stay on your device."},{"@type":"HowToStep","name":"Switch to CSV Roster Match and paste your class list","text":"Paste names, IDs, or homerooms straight from PowerSchool, Excel, or Google Sheets."},{"@type":"HowToStep","name":"Review missing students and ambiguous matches","text":"Check the Safety Audit panel to catch missing students or duplicate names before exporting."},{"@type":"HowToStep","name":"Download individual named PDFs as a ZIP","text":"Export cleanly named files ready to email or upload to your LMS, plus an audit log CSV."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is this different from free certificate splitters like CertFusion?","acceptedAnswer":{"@type":"Answer","text":"Free sequential splitters assume your PDF is already strictly 1 page per person in exact spreadsheet order. SplitMatch PDF scans the actual text on each page, so it works even when pages are scrambled, multi-page, missing a student, or include cover sheets — plus flags ambiguous names like two students sharing a name."}},{"@type":"Question","name":"Does it handle accented names and 'Last, First' school rosters?","acceptedAnswer":{"@type":"Answer","text":"Yes. Roster matching handles Unicode accents (Sofía Méndez, Łukasz Nowak, Minh Nguyễn) and automatically checks both 'First Last' and 'Last, First' formats using word-boundary matching so short names like 'Ann' never falsely match 'Hannah'."}},{"@type":"Question","name":"Will the offline HTML file work on a school-managed Chromebook?","acceptedAnswer":{"@type":"Answer","text":"Some school districts block local file:// HTML files via admin policy. That is why we provide the Free 3-File Offline Test ZIP right on this site — extract it in your Chromebook Files app (not Google Drive preview) and test it on your real device before paying."}},{"@type":"Question","name":"Are student names ever uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"Never. Both the live web demo and the standalone Offline Studio process PDFs and rosters entirely inside your browser's local memory — zero student names leave your device."}}]}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Split a PDF of certificates by name | SplitMatch PDF</title>
+<meta name="description" content="Split a PDF of certificates, letters or report cards into one file per person, named after them. No labels needed on the page. Try it free in your browser with no upload.">
+<link rel="canonical" href="https://namanbajaj946-collab.github.io/splitmatch-pdf/split-pdf-certificates-by-name/">
+<meta name="google-site-verification" content="VFslPda8jAGCBTpextHt4PnFgvrqcCRl080s1qgsGRo">
+<meta property="og:type" content="website"><meta property="og:title" content="Split a PDF of certificates by name"><meta property="og:description" content="Split a PDF of certificates, letters or report cards into one file per person, named after them. No labels needed on the page. Try it free in your browser with no upload."><meta property="og:url" content="https://namanbajaj946-collab.github.io/splitmatch-pdf/split-pdf-certificates-by-name/"><meta property="og:image" content="https://namanbajaj946-collab.github.io/splitmatch-pdf/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/atkinson-hyperlegible-next-latin-wght-normal-VX3WN42K.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SplitMatch PDF","applicationCategory":"BusinessApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","description":"Split a PDF of certificates, letters or report cards into one file per person, named after them. No labels needed on the page. Try it free in your browser with no upload.","url":"https://namanbajaj946-collab.github.io/splitmatch-pdf/split-pdf-certificates-by-name/","offers":{"@type":"Offer","price":"749","priceCurrency":"INR","url":"https://topmate.io/naman_bajaj10/2469395"}}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../app.css?v=b3d74199a9">
 </head>
-<body>
-<nav class="site-nav" aria-label="Primary navigation">
-  <div class="site-nav-in">
-    <a class="site-brand" href="../">
-      <span class="sm-logo">SM</span>
-      <span>SplitMatch PDF</span>
-    </a>
-    <div class="site-links">
-      <a href="../">Live Splitter</a>
-      <a href="../split-pdf-invoices-by-number/">Invoices</a>
-      <a href="../split-pdf-paystubs-by-employee/">Pay Stubs & W-2s</a>
-      <a href="../split-pdf-certificates-by-name/" class="active">Certificates & Rosters</a>
-      <a class="site-cta-sm" href="https://topmate.io/naman_bajaj10/2469395" target="_blank" rel="noopener">Full Offline Studio (₹749 / ~$9)</a>
-    </div>
-  </div>
-</nav>
-
-
-<section class="hero">
+<body data-sample="certificates">
+<div id="site">
+<header class="top mat"><a class="home" href="../"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3h14l6 6v4.2L6 17.6z" fill="#fff"/><path d="M6 21.4 26 17v12H6z" fill="#fff"/><path d="M10 9.4h10.5v3.2L10 14.9z" fill="#ffe45c"/><path d="M10 24h9" stroke="#0f5c4c" stroke-width="2" stroke-linecap="round"/></svg><span>SplitMatch PDF</span></a><nav aria-label="Pages"><a href="../split-pdf-invoices-by-number/">Invoices</a><a href="../split-pdf-paystubs-by-employee/">Pay stubs</a><a href="../split-pdf-certificates-by-name/" aria-current="page">Certificates</a><a href="#price">Price</a></nav></header>
+<main>
+<section class="hero mat">
   <div class="hero-in">
-    <div class="bread"><a href="../">SplitMatch PDF</a> &rsaquo; Certificates, Report Cards &amp; Training</div>
-    <h1>Split Scrambled PDF Certificates &amp; Report Cards by Student Roster CSV</h1>
-    <p class="lead">Got one giant mail-merge PDF of 120 certificates or student progress reports — out of order, multi-page, or missing a few students? Match every page to your CSV roster locally and rename every PDF in one click.</p>
-    <div class="hero-btns">
-      <a class="btn btn-green" href="../?demo=payroll#tool">Try Live CSV Roster Matching Demo →</a>
-      <a class="btn btn-sec" href="../SplitMatch-PDF-Test-ZIP.zip" download>Test Free 3-File ZIP on Your Computer</a>
-      <a class="btn btn-primary" href="https://topmate.io/naman_bajaj10/2469395" target="_blank" rel="noopener">Full Offline Studio (₹749 / ~$9)</a>
+    <div class="hero-say">
+      <h1>Split a PDF of certificates by name</h1>
+      <p class="lead">A mail merge gives you one PDF with everyone in it. SplitMatch finds the name on each certificate, saves each one on its own and names the file after the person.</p>
+    </div>
+    <div class="hero-do">
+      <button type="button" class="drop" data-choose><span class="drop-title"><span class="for-mouse">Drop a PDF here</span><span class="for-touch">Choose a PDF</span></span><span class="drop-sub"><span class="for-mouse">or click to choose one</span><span class="for-touch">from your phone or tablet</span></span></button>
+      <div id="trouble"></div>
+      <p class="tries"><span>No PDF handy? Try sample</span> <button type="button" class="text-btn" data-sample-open="invoices">invoices</button> <button type="button" class="text-btn" data-sample-open="paystubs">pay stubs</button> <button type="button" class="text-btn" data-sample-open="certificates">certificates</button></p>
+      <noscript><p class="lead">The tool needs JavaScript. Turn it on for this page, then reload.</p></noscript>
     </div>
   </div>
+  <figure class="ribbon ribbon-certificates" role="img" aria-label="Eight certificates, each saved as a file named after the person on it."><div class="ribbon-in"><div class="cut" style="--i:0"><div class="cut-pages"><span class="pg" style="--p:0"><img src="../art/certificates-1.webp" width="792" height="612" alt="" decoding="async"><i class="mark h0" style="left:32.87%;top:35.34%;width:34.68%;height:7.97%"></i></span></div><p class="cut-name"><mark class="h0 nb">Ava Thompson</mark><span class="ext">.pdf</span></p></div><div class="cut" style="--i:1"><div class="cut-pages"><span class="pg" style="--p:1"><img src="../art/certificates-2.webp" width="792" height="612" alt="" decoding="async"><i class="mark h0" style="left:34.16%;top:35.34%;width:31.77%;height:7.97%"></i></span></div><p class="cut-name"><mark class="h0 nb">Mateo Rivera</mark><span class="ext">.pdf</span></p></div><div class="cut" style="--i:2"><div class="cut-pages"><span class="pg" style="--p:2"><img src="../art/certificates-3.webp" width="792" height="612" alt="" decoding="async"><i class="mark h0" style="left:33.83%;top:35.34%;width:32.42%;height:7.97%"></i></span></div><p class="cut-name"><mark class="h0 nb">Grace Okafor</mark><span class="ext">.pdf</span></p></div><div class="cut" style="--i:3"><div class="cut-pages"><span class="pg" style="--p:3"><img src="../art/certificates-4.webp" width="792" height="612" alt="" decoding="async"><i class="mark h0" style="left:31.36%;top:35.34%;width:37.27%;height:7.97%"></i></span></div><p class="cut-name"><mark class="h0 nb">Liam O’Connor</mark><span class="ext">.pdf</span></p></div><div class="cut" style="--i:4"><div class="cut-pages"><span class="pg" style="--p:4"><img src="../art/certificates-5.webp" width="792" height="612" alt="" decoding="async"><i class="mark h0" style="left:34.59%;top:35.34%;width:30.81%;height:7.97%"></i></span></div><p class="cut-name"><mark class="h0 nb">Priya Raman</mark><span class="ext">.pdf</span></p></div><div class="cut" style="--i:5"><div class="cut-pages"><span class="pg" style="--p:5"><img src="../art/certificates-6.webp" width="792" height="612" alt="" decoding="async"><i class="mark h0" style="left:35.01%;top:35.34%;width:30.16%;height:7.97%"></i></span></div><p class="cut-name"><mark class="h0 nb">Noah Becker</mark><span class="ext">.pdf</span></p></div><div class="cut" style="--i:6"><div class="cut-pages"><span class="pg" style="--p:6"><img src="../art/certificates-7.webp" width="792" height="612" alt="" decoding="async"><i class="mark h0" style="left:34.27%;top:35.34%;width:31.45%;height:7.97%"></i></span></div><p class="cut-name"><mark class="h0 nb">Sofía Méndez</mark><span class="ext">.pdf</span></p></div><div class="cut" style="--i:7"><div class="cut-pages"><span class="pg" style="--p:7"><img src="../art/certificates-8.webp" width="792" height="612" alt="" decoding="async"><i class="mark h0" style="left:29.67%;top:35.34%;width:40.81%;height:7.97%"></i></span></div><p class="cut-name"><mark class="h0 nb">Emma Johansson</mark><span class="ext">.pdf</span></p></div></div></figure>
 </section>
 
-<section class="sec-narrow">
-  <h2>Why Roster-Based Splitting Beats Fixed 1-Page Splitters</h2>
-  <div class="step-list" style="margin:16px 0 26px">
-    <div class="step-item"><h3>Works even when pages are out of order or multi-page</h3><p>Instead of blindly assigning Row 1 to Page 1, SplitMatch PDF reads the selectable text on every page and finds the true matching student or attendee.</p></div>
-    <div class="step-item"><h3>Handles accents &amp; "Last, First" SIS rosters cleanly</h3><p>Matches <code>Méndez, Sofía</code> against <code>Sofía Méndez</code> automatically and enforces whole-word boundaries so short names never falsely match longer names.</p></div>
-    <div class="step-item"><h3>Catches missing students &amp; duplicate names before you email parents</h3><p>If two students share a name or a student is absent from the PDF, SplitMatch flags it immediately and keeps uncertain pages separated in <code>_NEEDS_REVIEW/</code>.</p></div>
-    <div class="step-item"><h3>Names stay on your device — test on managed devices first</h3><p>Zero uploads or student accounts needed. Download the Free 3-File Offline Test ZIP first if you use a managed school Chromebook.</p></div>
-  </div>
-
-  <h2>Educator &amp; Training Coordinator FAQ</h2>
-  <div class="faq-list" style="margin-top:14px">
-    <details class="faq-item"><summary>How is this different from free certificate splitters like CertFusion?</summary><p>Free sequential splitters assume your PDF is already strictly 1 page per person in exact spreadsheet order. SplitMatch PDF scans the actual text on each page, so it works even when pages are scrambled, multi-page, missing a student, or include cover sheets — plus flags ambiguous names like two students sharing a name.</p></details>
-<details class="faq-item"><summary>Does it handle accented names and 'Last, First' school rosters?</summary><p>Yes. Roster matching handles Unicode accents (Sofía Méndez, Łukasz Nowak, Minh Nguyễn) and automatically checks both 'First Last' and 'Last, First' formats using word-boundary matching so short names like 'Ann' never falsely match 'Hannah'.</p></details>
-<details class="faq-item"><summary>Will the offline HTML file work on a school-managed Chromebook?</summary><p>Some school districts block local file:// HTML files via admin policy. That is why we provide the Free 3-File Offline Test ZIP right on this site — extract it in your Chromebook Files app (not Google Drive preview) and test it on your real device before paying.</p></details>
-<details class="faq-item"><summary>Are student names ever uploaded anywhere?</summary><p>Never. Both the live web demo and the standalone Offline Studio process PDFs and rosters entirely inside your browser's local memory — zero student names leave your device.</p></details>
-  </div>
+<section class="how">
+  <div class="how-say"><h2>It finds the line that changes</h2><p>Certificates rarely say “Name:” before the name. SplitMatch compares the pages and finds the line that is different on each one.</p><p>If it picks another line, click the name on the page. It will use the same place on every certificate, for long names and short ones.</p><p><button type="button" class="btn btn-ink" data-sample-open="certificates">Open this sample</button></p></div>
+  <img class="how-pic" src="../art/tool-certificates.webp" width="2000" height="1250" alt="Sample certificates in SplitMatch PDF. The name in the middle of each certificate is highlighted and used as the file name." loading="lazy">
 </section>
 
+<section class="points wrap"><div><h3>Add the course or the year</h3><p>Put your own words in every file name, such as “First Aid 2026”, before or after the person’s name.</p></div><div><h3>Use your class list</h3><p>Paste your list to see who has no certificate. Files can take any column from it, such as a student ID or group.</p></div><div><h3>Accents are kept</h3><p>Sofía Méndez stays Sofía Méndez in the file name.</p></div><div><h3>Longer documents work too</h3><p>For report cards or letters of two or more pages, each person’s pages stay together.</p></div></section>
 
-<footer class="site-foot">
-  <div class="site-foot-in">
-    <div>
-      <h4>SplitMatch PDF</h4>
-      <p style="margin:0 0 8px">100% browser-local PDF splitter, CSV roster matcher, and automatic renamer. Your PDFs stay on your device — zero cloud uploads, zero accounts, zero subscriptions.</p>
-      <p style="margin:0;font-size:12px">Built by an independent maker in India · Powered locally by open-source PDF.js (Apache-2.0), pdf-lib (MIT), and fflate (MIT).</p>
-    </div>
-    <div>
-      <h4>Guides &amp; Workflows</h4>
-      <a href="../">Live Browser PDF Splitter</a>
-      <a href="../split-pdf-invoices-by-number/">Split Invoice PDFs by Number</a>
-      <a href="../split-pdf-paystubs-by-employee/">Split Pay Stubs &amp; 1099s Offline</a>
-      <a href="../split-pdf-certificates-by-name/">Split Certificates by CSV Roster</a>
-    </div>
-    <div>
-      <h4>Try &amp; Download</h4>
-      <a href="../SplitMatch-PDF-Test-ZIP.zip" download>Free 3-File Offline Test ZIP</a>
-      <a href="https://topmate.io/naman_bajaj10/2469395" target="_blank" rel="noopener">Buy Full Offline Studio (₹749 / ~$9)</a>
-    </div>
-  </div>
-</footer>
 
+
+<section class="clean"><div class="wrap two">
+  <div><h2>Only their pages are in their file</h2>
+    <p>A PDF page can point to other pages, through links, repeated form fields or a shared list of images. A plain page copy follows those pointers and buries the other pages inside the file, where nobody sees them.</p>
+    <p>SplitMatch removes the pointers and counts the pages in each finished file. Then it opens the file again and compares its words with your original.</p>
+    </div>
+  <figure class="inside"><figcaption>One pay stub taken out of our three-page test PDF</figcaption>
+    <div class="inside-row">
+      <div><div class="stack"><span class="slip">Elena Morales<b>Salary 4,310.25</b></span><span class="slip hid">Marcus Kowalski<b>Salary 3,120.80</b></span><span class="slip hid">Hannah Brooks<b>Salary 5,275.40</b></span></div><p><b>Plain page copy</b>Two more people’s pay is hidden in Elena’s file</p></div>
+      <div><div class="stack"><span class="slip">Elena Morales<b>Salary 4,310.25</b></span></div><p><b>SplitMatch</b>Only Elena’s page</p></div>
+    </div></figure>
+</div></section>
+
+<section class="price" id="price">
+  <div class="price-free"><h2>Free, in your browser</h2><ul class="plain"><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Open any PDF and see every file it would make</li><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Change the split and the names as often as you like</li><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Match pages to your list</li><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Download the first 3 files from each PDF</li></ul><p><button type="button" class="btn btn-ink big-btn" data-choose>Choose a PDF</button></p><p class="small">Prefer to try it offline? <a href="../SplitMatch-PDF-Free.zip" download>Download the free version</a>, one file that opens in your browser.</p></div>
+  <div class="price-full mat"><h2>Full version, about $9 once</h2><ul class="plain"><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Download every file, from every PDF</li><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Save a setup and open it again next month</li><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>A log of which page went into which file</li><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Doubtful pages in a folder of their own</li><li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>One file you keep, for Windows, Mac or Chromebook, that works offline</li></ul><p><a class="btn btn-white big-btn" href="https://topmate.io/naman_bajaj10/2469395" target="_blank" rel="noopener">Buy on Topmate</a></p><p class="small">₹749 at checkout on Topmate, plus Topmate’s small fee. Topmate takes the payment and sends the download. Try your own PDF free first. If it splits here, the full version will split it too.</p></div>
+</section>
+<section class="faq wrap"><h2>Before you start</h2><div class="faq-list"><div><h3>The name is a picture or an outline shape.</h3><p>Some design programs turn letters into shapes when they export. Then there are no words to read. Export again with text kept as text, or cut by page count and rename by hand.</p></div><div><h3>Does it work on scans?</h3><p>Only by page count. A scan is a picture with no words in it. Run it through text recognition (OCR) first, then drop in the new copy. A quick test: if you can select the words in your PDF with the mouse, SplitMatch can read them.</p></div><div><h3>Can it rename PDFs that are already separate?</h3><p>Yes. Drop them all in at once. Each one stays whole and gets a new name from the words on its pages.</p></div><div><h3>My PDF is locked or needs a password.</h3><p>SplitMatch tells you, rather than making files that won’t open. Open the PDF, choose Print, then Save as PDF, and use that copy.</p></div><div><h3>How long a PDF can it take?</h3><p>Our 1,000-page test PDF, with 500 documents in it, works. Very long files depend on your computer’s memory, because all the work happens there.</p></div><div><h3>Does the full version need internet?</h3><p>No. It is one HTML file you keep on your computer. Open it in Chrome, Edge or Safari.</p></div></div></section>
+</main>
+<footer class="foot mat"><p class="home"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3h14l6 6v4.2L6 17.6z" fill="#fff"/><path d="M6 21.4 26 17v12H6z" fill="#fff"/><path d="M10 9.4h10.5v3.2L10 14.9z" fill="#ffe45c"/><path d="M10 24h9" stroke="#0f5c4c" stroke-width="2" stroke-linecap="round"/></svg><span>SplitMatch PDF</span></p><nav aria-label="More pages"><a href="../">Home</a><a href="../split-pdf-invoices-by-number/">Split a PDF of invoices by invoice number</a><a href="../split-pdf-paystubs-by-employee/">Split a PDF of pay stubs by employee</a><a href="../licenses.txt">Licenses</a><a href="https://topmate.io/naman_bajaj10/2469395" rel="noopener">Topmate page</a></nav></footer>
+</div>
+<div id="app"></div><div id="pops"></div>
+<script type="module" src="../app.js?v=8be21452f4"></script>
 </body>
 </html>
